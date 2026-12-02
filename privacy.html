@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for Reclume – Video Clip Recorder.">
+  <title>Privacy Policy | Reclume</title>
+  <style>
+    :root {
+      --green: #12604e;
+      --dark: #18352e;
+      --muted: #62736c;
+      --background: #f3f6f3;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--dark);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    header {
+      background: var(--green);
+      color: white;
+      padding: 24px;
+    }
+    .brand {
+      max-width: 860px;
+      margin: auto;
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+    .tagline {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: .85;
+      letter-spacing: 0;
+    }
+    main {
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 42px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.3;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: 21px;
+      color: var(--green);
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .intro {
+      background: #edf4ef;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    a { color: var(--green); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 20px 36px;
+    }
+    @media (max-width: 600px) {
+      main {
+        margin: 16px 12px;
+        padding: 24px;
+        border-radius: 12px;
+      }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    Reclume
+    <div class="tagline">Video Clip Recorder</div>
+  </div>
+</header>
+
+<main>
+  <h1>Privacy Policy</h1>
+
+  <div class="meta">
+    Applies to the Reclume 0.9.1 Chrome extension<br>
+    Effective date: December 2, 2026
+  </div>
+
+  <div class="intro">
+    <strong>Privacy contact</strong><br>
+    Use the developer contact listed on Reclume’s
+    Chrome Web Store listing.
+  </div>
+
+  <h2>1. Purpose and controls</h2>
+  <p>
+    Reclume lets you choose a portion of a video or a
+    duration of tab capture and save it as an MP4.
+    Opening the popup scans the selected tab for
+    accessible players. Recording starts when you
+    select Start recording. You can select a recording
+    mode, set the interval and cancel a task.
+  </p>
+
+  <h2>2. What Reclume accesses</h2>
+  <p>
+    To find players, Reclume examines accessible page
+    elements, including open shadow roots and accessible
+    frames. It reads player labels, the page title,
+    media source URLs, duration, playback position,
+    playback state and the player’s on-screen bounds.
+    It reads accessible tab or frame URLs and ancestor
+    origins to apply site restrictions.
+  </p>
+  <p>
+    Before requesting a tab stream it also checks
+    accessible embedded frame addresses locally for
+    restricted sites. It observes tab navigation,
+    page visibility and playback changes to manage
+    recording. It keeps temporary clip marks, task
+    status and error details.
+  </p>
+  <p>
+    It does not query Chrome’s browsing history,
+    log keystrokes or build a profile of sites
+    you visit.
+  </p>
+
+  <h2>3. What a recording contains</h2>
+  <p>
+    Direct video capture uses the media element’s
+    available picture and audio tracks. Player-area
+    capture obtains the tab’s picture and sound and
+    crops the picture locally. Overlays inside that
+    area and other sound playing in the tab can appear
+    in the result.
+  </p>
+  <p>
+    Whole-tab mode records the visible tab and its
+    sound, including text, images, messages or other
+    information displayed there. These modes use a
+    tab media source; Reclume does not request your
+    camera or microphone.
+  </p>
+
+  <h2>4. Processing, recipients and network access</h2>
+  <p>
+    Chrome’s local media APIs capture, crop where
+    applicable, encode and package the recording.
+    Reclume does not upload the recording, page titles,
+    clip marks or recording errors to its publisher.
+    The extension includes no analytics, advertising,
+    tracking or crash-reporting service.
+  </p>
+  <p>
+    Playing or seeking in the original player may
+    cause the website to load media. For some
+    cross-origin MP4 files, Reclume also creates a
+    separate player and requests the HTTPS media URL
+    supplied by that website using anonymous CORS.
+  </p>
+  <p>
+    A media policy on this separate player restricts
+    media loads, including redirects, to HTTPS.
+    Reclume does not independently reload an HTTP
+    media URL. The original website controls its
+    own player requests, which may use HTTP.
+  </p>
+  <p>
+    The media host or its delivery provider receives
+    a normal browser media request, including the
+    requested path and query string, the connection’s
+    IP address, and any origin or referrer information
+    the browser sends.
+  </p>
+  <p>
+    This request does not contain your recorded clip.
+    The extension has no developer-operated upload
+    or encoding endpoint configured.
+  </p>
+
+  <h2>5. Retention and deletion</h2>
+  <p>
+    During recording, media chunks and temporary Blob
+    references are managed by the browser. The current
+    recording limit is one hour. The save workflow may
+    wait for Chrome to confirm a download; its
+    download-state polling limit is 30 minutes once
+    Chrome supplies a download ID.
+  </p>
+  <p>
+    Reclume stops capture tracks and releases temporary
+    object URLs as its tasks finish, fail or are
+    cancelled. The page-download fallback schedules
+    URL release after one minute. These are application
+    cleanup rules, not a guarantee of immediate physical
+    erasure by Chrome or the operating system.
+  </p>
+  <p>
+    Clip marks are associated with the page’s video
+    element and cleared when its source reloads or
+    the document is discarded. Task or error status
+    can remain in the page or offscreen recording
+    document until replaced or the document closes.
+    Reclume does not maintain a separate persistent
+    recording library.
+  </p>
+  <p>
+    An exported filename can include the page title
+    and selected times; a manually timed tab recording
+    uses a timestamp. Chrome may retain its download
+    entry and manage temporary files or media caches.
+  </p>
+  <p>
+    Delete the MP4 from its saved location to remove
+    the file. Remove its download entry separately
+    in Chrome if desired. Uninstalling the extension
+    does not delete exported files.
+  </p>
+
+  <h2>6. Limited Use</h2>
+  <p>
+    Reclume uses the information described here to
+    provide its user-facing recording and saving
+    features. Reclume’s use of information received
+    from Chrome APIs adheres to the
+    <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data">
+      Chrome Web Store User Data Policy</a>,
+    including the Limited Use requirements.
+  </p>
+  <p>
+    Reclume does not sell this information, use it
+    for advertising or credit decisions, or provide
+    it to analytics services.
+  </p>
+
+  <h2>7. Changes and questions</h2>
+  <p>
+    Updates to this policy will be posted at the
+    privacy policy link in Reclume’s Chrome Web Store
+    listing. For privacy questions, contact the
+    developer using the contact details on that listing.
+  </p>
+</main>
+
+<footer>
+  &copy; 2026 Reclume. All rights reserved.
+</footer>
+
+</body>
+</html>
