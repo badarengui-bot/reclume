@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reclume - Video Recording Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: #f3f6f3;
+  color: #19352d;
+  line-height: 1.7;
+}
+header {
+  background: #135d4c;
+  color: white;
+  padding: 32px 24px;
+}
+.header-inner {
+  max-width: 960px;
+  margin: auto;
+}
+header h1 {
+  font-size: 36px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+header p { margin: 4px 0 0; }
+main {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+.card {
+  background: white;
+  border: 1px solid #dce5df;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+h2 { margin-top: 0; color: #135d4c; }
+video {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  background: #000;
+  border-radius: 10px;
+}
+li { margin-bottom: 10px; }
+.notice {
+  background: #e9f2ed;
+  border-radius: 8px;
+  padding: 16px;
+}
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #65756e;
+  font-size: 14px;
+}
+a { color: #135d4c; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>Reclume</h1>
+    <p>Video Clip Recorder</p>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>Try Reclume</h2>
+    <p>Use the sample video below to test Reclume's video clip recording features.</p>
+    <video controls playsinline preload="metadata">
+      <source src="demo.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </section>
+  <section class="card">
+    <h2>How to test</h2>
+    <ol>
+      <li>Install the Reclume Chrome extension.</li>
+      <li>Play the sample video, then pause it.</li>
+      <li>Open Reclume from the Chrome toolbar.</li>
+      <li>Click <strong>Set start</strong> to mark the starting point.</li>
+      <li>Seek to a later position, pause the video, and click <strong>Set end</strong>.</li>
+      <li>Select <strong>Video only</strong> and click <strong>Start recording</strong>.</li>
+      <li>Keep this tab active and the player visible until recording finishes.</li>
+      <li>Check the saved MP4 file in Chrome's downloads.</li>
+    </ol>
+    <div class="notice">
+      <strong>No account required.</strong><br>
+      This page is provided for testing Reclume.
+      No registration or sign-in is needed.
+    </div>
+  </section>
+</main>
+<footer>
+  Reclume &middot; Video Clip Recorder
+  &nbsp;|&nbsp;
+  <a href="privacy.html">Privacy Policy</a>
+</footer>
+</body>
+</html>
