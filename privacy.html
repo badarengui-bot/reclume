@@ -62,6 +62,11 @@
       padding-top: 20px;
       border-top: 1px solid var(--border);
     }
+    h3 {
+      font-size: 17px;
+      color: var(--dark);
+      margin: 24px 0 8px;
+    }
     .meta {
       color: var(--muted);
       font-size: 14px;
@@ -102,8 +107,8 @@
   <h1>Privacy Policy</h1>
 
   <div class="meta">
-    Applies to the Reclume 0.9.1 Chrome extension<br>
-    Effective date: December 2, 2026
+    Applies to the Reclume 0.9.3 Chrome extension upon release<br>
+    Last updated: December 6, 2026
   </div>
 
   <div class="intro">
@@ -119,7 +124,10 @@
     Opening the popup scans the selected tab for
     accessible players. Recording starts when you
     select Start recording. You can select a recording
-    mode, set the interval and cancel a task.
+    mode, set the interval and cancel a task. For eligible
+    HTTPS MP4 files, you can choose original-file recording.
+    This opens the source in a new tab; you must invoke
+    Reclume again in that tab and start recording there.
   </p>
 
   <h2>2. What Reclume accesses</h2>
@@ -138,7 +146,11 @@
     restricted sites. It observes tab navigation,
     page visibility and playback changes to manage
     recording. It keeps temporary clip marks, task
-    status and error details.
+    status and error details. When you choose original-file
+    recording, Reclume also temporarily uses the source URL,
+    selected start and end times, original page title, and
+    relevant tab identifiers to transfer your selection
+    to the new tab.
   </p>
   <p>
     It does not query Chrome’s browsing history,
@@ -149,7 +161,9 @@
   <h2>3. What a recording contains</h2>
   <p>
     Direct video capture uses the media element’s
-    available picture and audio tracks. Player-area
+    available picture and audio tracks. Original-file
+    recording uses the available tracks of a separate
+    media player. Player-area
     capture obtains the tab’s picture and sound and
     crops the picture locally. Overlays inside that
     area and other sound playing in the tab can appear
@@ -167,6 +181,9 @@
   <p>
     Chrome’s local media APIs capture, crop where
     applicable, encode and package the recording.
+    Reclume also checks the recorded MP4 locally for
+    audio and video track timing and sample information
+    to detect incomplete recordings.
     Reclume does not upload the recording, page titles,
     clip marks or recording errors to its publisher.
     The extension includes no analytics, advertising,
@@ -186,12 +203,44 @@
     media URL. The original website controls its
     own player requests, which may use HTTP.
   </p>
+  <h3>Original-file recording</h3>
+  <p>
+    For eligible HTTPS MP4 sources without URL query
+    parameters or embedded credentials, Reclume can open
+    the original media URL in a new browser tab at your
+    request. This navigation uses Chrome’s ordinary
+    browser behavior and may send existing cookies or
+    other credentials to the media host according to
+    browser settings. It is not an anonymous navigation.
+  </p>
+  <p>
+    Before original-file recording starts, Reclume
+    verifies anonymous access with a same-origin HTTP
+    GET request requesting bytes 0–31 of the media file.
+    This verification omits credentials and referrer
+    information, bypasses the cache and rejects redirects.
+    The response is checked for an MP4 content type and
+    file signature, and the request is stopped after
+    the check or on timeout.
+  </p>
+  <p>
+    If verification succeeds, Reclume attempts to record
+    through a separate credentialless player restricted
+    to same-origin media loads, with referrer information
+    suppressed. If the checks or player fail, the
+    original-file recording does not proceed.
+  </p>
   <p>
     The media host or its delivery provider receives
     a normal browser media request, including the
     requested path and query string, the connection’s
     IP address, and any origin or referrer information
-    the browser sends.
+    the browser sends. Ordinary navigation and website
+    playback may also include cookies or other credentials;
+    the anonymous verification request and credentialless
+    player described above are separate from that navigation.
+    These requests go to the media host or its delivery
+    provider rather than to a Reclume-operated server.
   </p>
   <p>
     This request does not contain your recorded clip.
@@ -215,6 +264,17 @@
     URL release after one minute. These are application
     cleanup rules, not a guarantee of immediate physical
     erasure by Chrome or the operating system.
+  </p>
+  <p>
+    For original-file recording, the pending transfer
+    is held in extension service-worker memory for up
+    to two minutes. It contains the media URL, original
+    page title, selected times and relevant tab identifiers.
+    The pending entry is removed when claimed, replaced
+    or expired. Once transferred, the inherited title and
+    clip marks remain with the destination page’s video
+    element as needed for recording and naming the output.
+    Reclume does not save a persistent transfer history.
   </p>
   <p>
     Clip marks are associated with the page’s video
